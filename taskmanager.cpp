@@ -27,7 +27,6 @@ void TaskManager::refreshTasks()
 // =====================================
 // ADD TASK
 // =====================================
-
 bool TaskManager::addTask(Task task)
 {
     if (!databaseManager || !databaseManager->isOpen())
@@ -39,8 +38,7 @@ bool TaskManager::addTask(Task task)
     if (!databaseManager->addTask(task))
         return false;
 
-    tasks.append(task);
-
+    refreshTasks();
     return true;
 }
 

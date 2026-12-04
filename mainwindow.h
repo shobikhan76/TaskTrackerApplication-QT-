@@ -1,9 +1,8 @@
-
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-
+#include <QString>
 #include "databasemanager.h"
 
 class QLabel;
@@ -11,31 +10,26 @@ class QPushButton;
 class QLineEdit;
 class QTableWidget;
 class QFrame;
-
 class TaskManager;
+class QComboBox;
 
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
 public:
-
     explicit MainWindow(QWidget *parent = nullptr);
-
     ~MainWindow();
 
 private:
-
-    // Database and business logic
     DatabaseManager databaseManager;
     TaskManager *taskManager;
 
+    QString currentCsvFilePath;
+
     // Sidebar
     QFrame *sidebar;
-
     QPushButton *dashboardBtn;
-    QPushButton *myTasksBtn;
-    QPushButton *settingsBtn;
 
     // Dashboard
     QLabel *dashboardTitle;
@@ -48,26 +42,32 @@ private:
 
     // Search and buttons
     QLineEdit *searchInput;
-
     QPushButton *addTaskBtn;
-    QPushButton *editTaskBtn;
-    QPushButton *deleteTaskBtn;
+    QComboBox *filterCombo;
 
     // Table
     QTableWidget *taskTable;
 
     // UI setup
     void setupUI();
+    void setupMenus();
     void setupSidebar();
     void setupDashboard();
     void setupStatistics();
     void setupTaskTable();
     void applyStyles();
-
+    void showAbout();
     // Task operations
     void addTask();
-    void editTask();
-    void deleteTask();
+    void editTaskById(int id);
+    void deleteTaskById(int id);
+    void deleteSelectedTask();
+    void showTaskDetails(int row, int column);
+
+    // File operations
+    void openTasksFromCsv();
+    void saveTasksToCsv();
+    void exportTasksToCsv();
 
     // Refresh dashboard
     void refreshTable();

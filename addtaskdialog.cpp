@@ -26,7 +26,6 @@ AddTaskDialog::AddTaskDialog(QWidget *parent)
 
     setWindowTitle("Add New Task");
 
-    // New tasks cannot have past due dates
     dueDateInput->setMinimumDate(QDate::currentDate());
     dueDateInput->setDate(QDate::currentDate());
 }
@@ -46,13 +45,17 @@ AddTaskDialog::AddTaskDialog(
 
     setWindowTitle("Edit Task");
 
-    // Allow editing existing past deadlines
     dueDateInput->setMinimumDate(QDate(1900, 1, 1));
 
     titleInput->setText(task.getTitle());
 
     descriptionInput->setPlainText(
         task.getDescription()
+        );
+
+    // Load existing notes
+    notesInput->setPlainText(
+        task.getNotes()
         );
 
     dueDateInput->setDate(task.getDueDate());
@@ -80,9 +83,7 @@ void AddTaskDialog::setupUI()
     mainLayout->setContentsMargins(25, 25, 25, 25);
     mainLayout->setSpacing(18);
 
-    // =================================
     // HEADING
-    // =================================
 
     QLabel *heading = new QLabel("Task Details");
     heading->setObjectName("dialogHeading");
@@ -96,15 +97,13 @@ void AddTaskDialog::setupUI()
     mainLayout->addWidget(heading);
     mainLayout->addWidget(subtitle);
 
-    // =================================
     // FORM
-    // =================================
 
     QFormLayout *form = new QFormLayout();
-
     form->setSpacing(15);
 
     // Title
+
     titleInput = new QLineEdit(this);
 
     titleInput->setPlaceholderText(
@@ -116,6 +115,7 @@ void AddTaskDialog::setupUI()
     form->addRow("Task Title:", titleInput);
 
     // Description
+
     descriptionInput = new QTextEdit(this);
 
     descriptionInput->setPlaceholderText(
@@ -126,43 +126,39 @@ void AddTaskDialog::setupUI()
 
     form->addRow("Description:", descriptionInput);
 
-    // =================================
-    // DUE DATE
-    // =================================
+    // Additional Notes
+
+    notesInput = new QTextEdit(this);
+
+    notesInput->setPlaceholderText(
+        "Write additional notes for this task..."
+        );
+
+    notesInput->setFixedHeight(120);
+
+    form->addRow("Additional Notes:", notesInput);
+
+    // Due Date
 
     dueDateInput = new QDateEdit(this);
 
-    // Enable calendar popup
     dueDateInput->setCalendarPopup(true);
-
-    // Date format
     dueDateInput->setDisplayFormat("dd MMM yyyy");
-
-    // Default date
     dueDateInput->setDate(QDate::currentDate());
-
     dueDateInput->setMinimumHeight(38);
 
-    // Configure calendar
     QCalendarWidget *calendar =
         dueDateInput->calendarWidget();
 
     calendar->setGridVisible(true);
-
     calendar->setFirstDayOfWeek(Qt::Monday);
-
     calendar->setNavigationBarVisible(true);
-
-    // Enable calendar interaction
     calendar->setEnabled(true);
-
     calendar->setFocusPolicy(Qt::StrongFocus);
 
     form->addRow("Due Date:", dueDateInput);
 
-    // =================================
-    // PRIORITY
-    // =================================
+    // Priority
 
     priorityInput = new QComboBox(this);
 
@@ -176,9 +172,7 @@ void AddTaskDialog::setupUI()
 
     form->addRow("Priority:", priorityInput);
 
-    // =================================
-    // STATUS
-    // =================================
+    // Status
 
     statusInput = new QComboBox(this);
 
@@ -191,35 +185,27 @@ void AddTaskDialog::setupUI()
 
     mainLayout->addLayout(form);
 
-    // =================================
     // BUTTONS
-    // =================================
 
     QHBoxLayout *buttonLayout = new QHBoxLayout();
 
     buttonLayout->addStretch();
 
     cancelButton = new QPushButton("Cancel", this);
-
     saveButton = new QPushButton("Save Task", this);
 
     cancelButton->setObjectName("cancelButton");
-
     saveButton->setObjectName("saveButton");
 
     cancelButton->setMinimumHeight(40);
-
     saveButton->setMinimumHeight(40);
 
     buttonLayout->addWidget(cancelButton);
-
     buttonLayout->addWidget(saveButton);
 
     mainLayout->addLayout(buttonLayout);
 
-    // =================================
     // CONNECTIONS
-    // =================================
 
     connect(
         cancelButton,
@@ -248,6 +234,11 @@ QString AddTaskDialog::getTitle() const
 QString AddTaskDialog::getDescription() const
 {
     return descriptionInput->toPlainText().trimmed();
+}
+
+QString AddTaskDialog::getNotes() const
+{
+    return notesInput->toPlainText().trimmed();
 }
 
 QDate AddTaskDialog::getDueDate() const

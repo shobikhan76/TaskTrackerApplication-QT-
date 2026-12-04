@@ -1,25 +1,32 @@
 
 #include "task.h"
 
-// Constructor
+// =====================================
+// CONSTRUCTOR
+// =====================================
+
 Task::Task(
     int id,
     const QString &title,
     const QString &description,
     const QDate &dueDate,
     const QString &priority,
-    const QString &status
+    const QString &status,
+    const QString &notes
     )
     : id(id),
     title(title),
     description(description),
+    notes(notes),
     dueDate(dueDate),
     priority(priority),
     status(status)
 {
 }
 
-// Getters
+// =====================================
+// GETTERS
+// =====================================
 
 int Task::getId() const
 {
@@ -34,6 +41,11 @@ QString Task::getTitle() const
 QString Task::getDescription() const
 {
     return description;
+}
+
+QString Task::getNotes() const
+{
+    return notes;
 }
 
 QDate Task::getDueDate() const
@@ -51,7 +63,9 @@ QString Task::getStatus() const
     return status;
 }
 
-// Setters
+// =====================================
+// SETTERS
+// =====================================
 
 void Task::setId(int id)
 {
@@ -66,6 +80,11 @@ void Task::setTitle(const QString &title)
 void Task::setDescription(const QString &description)
 {
     this->description = description;
+}
+
+void Task::setNotes(const QString &notes)
+{
+    this->notes = notes;
 }
 
 void Task::setDueDate(const QDate &dueDate)
